@@ -1,0 +1,191 @@
++<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>唐诗词意</title>
+
+  <link rel="stylesheet" href="zw-style.css" />
+
+  <!-- ECharts 核心库 -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <!-- 词云插件 -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2/dist/echarts-wordcloud.min.js"></script>
+</head>
+<body>
+
+    <header id="topbar">
+  <div id="topbar-logo">唐诗词意</div>
+
+  <nav id="topbar-nav">
+    <div class="topbar-btn" data-target="section-wordcloud">词云</div>
+    <div class="topbar-btn" data-target="section-era">年代</div>
+    <div class="topbar-btn" data-target="section-school">流派</div>
+    <div class="topbar-btn" data-target="section-emotion">情感</div>
+  </nav>
+</header>
+
+<div id="page-layout">
+
+  <aside id="sidebar-left"></aside>
+
+  <main id="page-main">
+    <!-- ① 全唐词云模块 -->
+    <section id="section-wordcloud">
+        <div id="wordcloud-all"></div>
+    </section>
+
+    <!-- ② 年代模块 -->
+    <section id="section-era">
+        
+        <div class="section-divider"></div>
+        
+        <div id="era-container">
+
+        <!-- 顶部年代按钮 -->
+        <div id="era-buttons">
+            <div class="era-btn active" data-era="初唐">初唐</div>
+            <div class="era-btn" data-era="盛唐">盛唐</div>
+            <div class="era-btn" data-era="中唐">中唐</div>
+            <div class="era-btn" data-era="晚唐">晚唐</div>
+        </div>
+
+        <!-- 主体 -->
+        <div id="era-main">
+
+            <!-- 左侧诗人列表 -->
+            <div id="era-poet-list"></div>
+
+            <!-- 右侧图表 -->
+            <div id="era-charts">
+
+            <div class="era-chart-wrapper">
+                <div id="era-wordcloud" class="era-chart-box"></div>
+                <div class="era-chart-label" id="era-wc-label">初唐关键词</div>
+            </div>
+
+            <div class="era-chart-wrapper">
+                <div id="era-emotion" class="era-chart-box"></div>
+                <div class="era-chart-label" id="era-emo-label">初唐情感图</div>
+            </div>
+
+            </div>
+
+        </div>
+
+        <div class="section-divider"></div>
+
+        </div>
+
+        <!-- 诗人详情弹窗 -->
+        <div id="era-poet-modal" class="era-modal era-hidden">
+        <div class="era-modal-content">
+            <span id="era-modal-close" class="era-close-btn">×</span>
+            <h2 id="era-modal-name"></h2>
+            <p id="era-modal-birth"></p>
+            <p id="era-modal-school"></p>
+            <p id="era-modal-bio"></p>
+        </div>
+        </div>
+
+    </section>
+
+    <!-- ③ 流派模块 -->
+    <section id="section-school">
+
+    <div id="school-container">
+
+        <!-- 上半部分：左按钮 + 右介绍 -->
+        <div id="school-top">
+
+            
+            <div class="section-divider"></div>
+
+        <!-- 左侧竖排按钮 -->
+        <div id="school-list">
+            <div class="school-btn active" data-school="豪放派">豪放派</div>
+            <div class="school-btn" data-school="婉约派">婉约派</div>
+            <div class="school-btn" data-school="田园山水诗派">田园山水诗派</div>
+            <div class="school-btn" data-school="边塞诗派">边塞诗派</div>
+            <div class="school-btn" data-school="新乐府派">新乐府派</div>
+            <div class="school-btn" data-school="花间词派">花间词派</div>
+        </div>
+
+        <!-- 右侧介绍 + 随机诗 -->
+        <div id="school-right">
+            <div id="school-intro-box">
+            <div id="school-intro-title">豪放派</div>
+            <div id="school-intro-text">加载中...</div>
+            <div id="school-poem-box">随机诗加载中...</div>
+            <div id="school-random-btn">换一首</div>
+            </div>
+        </div>
+
+            <div class="section-divider"></div>
+
+        </div>
+
+        <!-- 下半部分：整排柱状图 -->
+        <div id="school-chart-box"></div>
+        
+        <div class="section-divider"></div>
+
+
+    </div>
+
+    </section>
+
+    <!-- ④ 情感模块 -->
+    <section id="section-emotion">
+
+        <div id="emotion-container">
+
+        <div class="section-divider"></div>
+
+        <!-- 顶部情感按钮 -->
+        <div id="emotion-bar">
+            <div class="emotion-btn active" data-emotion="豪壮">豪壮</div>
+            <div class="emotion-btn" data-emotion="忧愤">忧愤</div>
+            <div class="emotion-btn" data-emotion="闲逸">闲逸</div>
+            <div class="emotion-btn" data-emotion="哀婉">哀婉</div>
+            <div class="emotion-btn" data-emotion="苍茫">苍茫</div>
+            <div class="emotion-btn" data-emotion="孤寂">孤寂</div>
+        </div>
+
+        <!-- 主体 -->
+        <div id="emotion-main">
+
+            <!-- 左侧介绍 -->
+            <div id="emotion-intro-box">
+            <div id="emotion-intro-title">豪壮</div>
+            <div id="emotion-intro-text">加载中...</div>
+            <div id="emotion-poem-box">随机诗加载中...</div>
+            <div id="emotion-random-btn">换一首</div>
+            </div>
+
+            <!-- 右侧玫瑰图 -->
+            <div id="emotion-rose-box">
+            <div id="emotion-rose-初唐" class="emotion-rose-chart"></div>
+            <div id="emotion-rose-盛唐" class="emotion-rose-chart"></div>
+            <div id="emotion-rose-中唐" class="emotion-rose-chart"></div>
+            <div id="emotion-rose-晚唐" class="emotion-rose-chart"></div>
+            </div>
+
+        </div>
+
+        </div>
+
+    </section>
+
+  </main>
+
+  <aside id="sidebar-right"></aside>
+
+</div>
+
+    <div id="footer-bar">
+    <div id="footer-slogan">唐诗千载意，风雅照人心</div>
+    </div>
+    
+  <script src="zw-script.js"></script>
+</body>
+</html>

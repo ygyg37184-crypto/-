@@ -1,0 +1,337 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    min-height: 100vh;
+    background: #e8e0d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', '华文楷书', 'Microsoft YaHei', '宋体', 'STKaiti', serif;
+    padding: 20px;
+    position: relative;
+    cursor: default;
+    overflow-x: hidden;
+}
+
+/* 背景图片层 */
+.ancient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background: url('img/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* 浓雾层 */
+.fog-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 25;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(255,255,245,0.4) 0%, rgba(255,255,245,0) 70%);
+    backdrop-filter: blur(8px);
+    animation: fogFadeOut 1.8s ease-out forwards;
+}
+
+@keyframes fogFadeOut {
+    0% { opacity: 1; backdrop-filter: blur(12px); }
+    100% { opacity: 0; backdrop-filter: blur(0px); visibility: hidden; }
+}
+
+/* 粒子 */
+.fog-particle {
+    position: absolute;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.8) 0%, rgba(240, 240, 240, 0.3) 100%);
+    border-radius: 50%;
+    filter: blur(25px);
+    will-change: transform;
+    opacity: 0.7;
+}
+
+@keyframes driftLeft {
+    0% { transform: translateX(0) translateY(0); opacity: 0.7; }
+    100% { transform: translateX(-100vw) translateY(-30px); opacity: 0; }
+}
+
+@keyframes driftRight {
+    0% { transform: translateX(0) translateY(0); opacity: 0.7; }
+    100% { transform: translateX(100vw) translateY(-30px); opacity: 0; }
+}
+
+/* 主容器 */
+.container {
+    width: 1300px;
+    max-width: 95%;
+    height: 85vh;
+    min-height: 550px;
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1500px;
+}
+
+/* 书籍淡入 */
+.book-wrapper {
+    position: absolute;
+    z-index: 30;
+    width: 390px;
+    height: 520px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease;
+    filter: drop-shadow(10px 16px 24px rgba(0, 0, 0, 0.55));
+    opacity: 0;
+    animation: bookFadeIn 1s ease-out forwards;
+    animation-delay: 0.4s;
+}
+
+@keyframes bookFadeIn {
+    0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 古籍样式 */
+.ancient-book {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #1e3f5f;
+    background-image: radial-gradient(circle at 15% 25%, rgba(10, 30, 50, 0.4) 2%, transparent 2.5%),
+                      radial-gradient(circle at 80% 65%, rgba(200, 180, 120, 0.1) 1.8%, transparent 2%),
+                      repeating-linear-gradient(45deg, #163653 0px, #163653 1px, #1f4365 1px, #1f4365 4px);
+    background-size: 32px 32px, 28px 28px, auto;
+    border-radius: 12px 8px 8px 14px;
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.5), 10px 15px 28px rgba(0,0,0,0.65);
+    transform-origin: left center;
+    border: 1px solid #9f7c48;
+}
+
+.ancient-book::before {
+    content: "";
+    position: absolute;
+    left: -16px;
+    top: 12px;
+    width: 22px;
+    height: calc(100% - 24px);
+    background: linear-gradient(135deg, #133450, #0c253a);
+    border-radius: 5px 0 0 5px;
+    box-shadow: inset -2px 0 5px rgba(0,0,0,0.6), inset 1px 0 3px rgba(210,175,95,0.25);
+    border-right: 1px solid #b28a4c;
+}
+
+.ancient-book::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: repeating-linear-gradient(transparent 0px, transparent 3px, rgba(0,0,0,0.1) 3px, rgba(0,0,0,0.1) 6px);
+    pointer-events: none;
+    border-radius: 4px;
+    mix-blend-mode: multiply;
+}
+
+.book-cover-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    padding: 0;
+    align-items: stretch;
+    z-index: 2;
+}
+
+.title-sign-container {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    margin-left: 25px;
+    margin-right: 120px;
+}
+
+.title-sign {
+    width: 85px;
+    background: #fef5e6;
+    background-image: linear-gradient(to bottom, #fffaf0, #f7ebd4);
+    border-radius: 6px 2px 2px 6px;
+    box-shadow: inset 0 0 0 1px rgba(255,245,200,0.8), 2px 4px 8px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 36px;
+    margin-top: 30px;
+    height: calc(100% - 66px);
+}
+
+.sign-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.vertical-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: '华文楷书', '楷体', serif;
+    font-size: 1.6rem;
+    letter-spacing: 6px;
+    color: #4a2c1a;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.vertical-text span {
+    display: block;
+    text-align: center;
+}
+
+.vertical-text small {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    color: #7c5a3a;
+    display: block;
+    margin-top: 8px;
+}
+
+.vertical-text small span {
+    display: block;
+}
+
+.seal-stamp {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #b55b3c;
+    border-radius: 50% 20% 50% 20%;
+    background: rgba(200, 80, 50, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: '华文篆书', '华文楷书', serif;
+    font-size: 0.95rem;
+    color: #b54a2a;
+    transform: rotate(-8deg);
+    box-shadow: inset 0 0 0 1px #e6bc8a, 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.seal-stamp span {
+    transform: rotate(5deg);
+}
+
+.grid-lines {
+    flex-shrink: 0;
+    width: 18px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    gap: 0;
+    background: transparent;
+}
+
+.grid-cell {
+    background: transparent;
+    border-left: 1px solid #dbbc87;
+    border-top: 1px solid #dbbc87;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.grid-cell:first-child {
+    border-top: none;
+}
+
+.grid-cell:nth-child(1) { height: 11%; }
+.grid-cell:nth-child(2) { height: 13%; }
+.grid-cell:nth-child(3) { height: 15%; }
+.grid-cell:nth-child(4) { height: 17%; }
+.grid-cell:nth-child(5) { height: 20%; }
+.grid-cell:nth-child(6) { height: 24%; }
+
+.grid-cell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(180,150,100,0.08) 5%, transparent 60%);
+    pointer-events: none;
+}
+
+.book-wrapper.book-opening {
+    animation: bookOpenAncient 0.8s forwards cubic-bezier(0.23, 0.9, 0.34, 1.2);
+    pointer-events: none;
+}
+
+@keyframes bookOpenAncient {
+    0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    35% { transform: rotateY(-58deg) scale(0.96); opacity: 0.96; }
+    75% { transform: rotateY(-135deg) scale(0.65); opacity: 0.6; }
+    100% { transform: rotateY(-178deg) scale(0.12); opacity: 0; visibility: hidden; }
+}
+
+.book-decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 25;
+}
+
+.antique-item {
+    position: absolute;
+    left: -40px;
+    top: 70px;
+    font-size: 2rem;
+    opacity: 0.5;
+    filter: drop-shadow(0 0 2px #3a2a18);
+    transform: rotate(-12deg);
+}
+
+.seal-mark {
+    position: absolute;
+    bottom: 40px;
+    right: -35px;
+    font-size: 2rem;
+    opacity: 0.45;
+    transform: rotate(6deg);
+}
+
+@media (max-width: 700px) {
+    .book-wrapper {
+        width: 280px;
+        height: 400px;
+    }
+    .title-sign-container {
+        margin-right: 60px;
+    }
+    .title-sign {
+        width: 70px;
+    }
+    .vertical-text {
+        font-size: 1.2rem;
+    }
+}

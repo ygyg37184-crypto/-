@@ -1,0 +1,503 @@
+/* 全局 */
+body {
+  margin: 0;
+  background: #f5f0e6;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+
+section {
+  padding: 80px 0;
+  margin-bottom: 60px;
+  box-sizing: border-box;
+}
+
+/* ============================
+   ① 全唐词云
+============================ */
+#section-wordcloud {
+  padding: 0;
+  margin: 80px 0;
+}
+
+#wordcloud-all {
+    width: 100%;          /* ⭐ 自适应正文宽度 */
+    max-width: 1200px;    /* ⭐ 你可以调 */
+    height: 600px;        /* ⭐ 自己设定，不要用 100vh */
+    margin: 0 auto;       /* ⭐ 居中 */
+    display: block;
+}
+
+/* ============================
+   ② 年代模块
+   （所有 ID / class 加 era- 前缀）
+============================ */
+#section-era {
+  padding-top: 40px;
+}
+
+#era-container {
+  display: grid;
+  grid-template-rows: 80px auto;
+}
+
+#era-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: #e8dfcf;
+  border-bottom: 2px solid #d8c7a3;
+}
+
+.era-btn {
+  padding: 10px 20px;
+  background: #d8c7a3;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: 0.2s;
+}
+
+.era-btn.active {
+  background: #e88a9a;
+  color: white;
+  transform: scale(1.1);
+}
+
+#era-main {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  align-items: stretch; 
+}
+
+#era-poet-list {
+  max-height: 645px; 
+  overflow-y: auto;
+  box-sizing: border-box;
+  border-right: 2px solid #d8c7a3;
+  padding: 20px;
+}
+
+.era-poet-item {
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  background: #f0e7d8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.era-poet-item:hover {
+  background: #e0d4bf;
+}
+
+.era-poet-name {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.era-poet-meta {
+  font-size: 15px;
+  color: #6b5c48;
+}
+
+.era-poet-bio {
+  font-size: 14px;
+  color: #7a6a55;
+}
+
+#era-charts {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  gap: 15px;
+}
+
+.era-chart-wrapper {
+    background: #faf5ec;
+    border: 1px solid #d8c7a3;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.era-chart-box {
+    width: 100%;
+    height: 250px;
+}
+
+.era-chart-label {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 16px;
+    color: #6b5c48;
+}
+
+/* 弹窗 */
+.era-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(8px) brightness(0.7);
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.era-hidden {
+  display: none;
+}
+
+.era-modal-content {
+  width: 480px;
+  background: #faf5ec;
+  border-radius: 12px;
+  padding: 25px;
+  border: 2px solid #d8c7a3;
+}
+
+.era-close-btn {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+  color: #6b5c48;
+}
+
+/* ============================
+   ③ 流派模块
+   （所有 ID / class 加 school- 前缀）
+============================ */
+/* 流派模块整体 */
+#section-school {
+  padding: 80px 0;
+  margin-bottom: 60px;
+}
+
+/* 容器：上半部分 + 下半部分 */
+#school-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 上半部分：左按钮 + 右介绍 */
+#school-top {
+  display: grid;
+  grid-template-columns: 26% 74%;
+  min-height: 400px;
+}
+
+/* 左侧竖排按钮 */
+#school-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    gap: 15px;
+    padding: 20px;
+    border-right: 2px solid #d8c7a3;
+    box-sizing: border-box;
+}
+
+.school-btn {
+  padding: 12px 18px;
+  background: #e8dfcf;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: 0.2s;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.school-btn.active {
+  background: #e88a9a;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* 右侧介绍 + 随机诗 */
+#school-right {
+  padding: 15px;
+}
+
+#school-intro-box {
+  background: #faf5ec;
+  border: 1px solid #d8c7a3;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+#school-intro-title {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+#school-intro-text {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  height: 70px;
+}
+
+#school-poem-box {
+  background: #f0e7d8;
+  padding: 15px;
+  border-radius: 8px;
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 18px;
+  height: 220px;
+  overflow-y: auto;
+}
+
+#school-random-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #bfa57a;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 120px;
+  text-align: center;
+}
+
+/* 下半部分：整排柱状图 */
+#school-chart-box {
+  background: #faf5ec;
+  border: 1px solid #d8c7a3;
+  border-radius: 10px;
+  height: 400px;
+}
+
+
+/* ============================
+   ④ 情感模块
+   （所有 ID / class 加 emotion- 前缀）
+============================ */
+#emotion-container {
+  display: grid;
+  grid-template-rows: auto auto;
+  height: auto;
+
+}
+
+/* 顶部情感按钮 */
+#emotion-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  background: #f0e7d8;
+  border-bottom: 2px solid #d8c7a3;
+  padding: 15px 0;   
+}
+
+.emotion-btn {
+  padding: 10px 20px;
+  background: #e8dfcf;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.emotion-btn.active {
+  background: #e88a9a;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* 主体区域：左介绍 + 右玫瑰图 */
+#emotion-main {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  align-items: stretch;
+  padding: 15px;
+  gap: 15px;
+  height: 100%;
+}
+
+/* 左侧介绍 */
+#emotion-intro-box {
+  background: #faf5ec;
+  border: 1px solid #d8c7a3;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 600;
+}
+
+#emotion-intro-title {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+#emotion-intro-text {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  min-height: 70px;
+}
+
+#emotion-poem-box {
+  background: #f0e7d8;
+  padding: 15px;
+  border-radius: 8px;
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 18px;
+  flex: 1;
+  overflow-y: auto;
+  height: 200px; 
+}
+
+#emotion-random-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #bfa57a;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 120px;
+  text-align: center;
+}
+
+/* 右侧玫瑰图 */
+#emotion-rose-box {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 50% 50%;
+  gap: 10px;
+}
+
+.emotion-rose-chart {
+  background: #faf5ec;
+  border: 1px solid #d8c7a3;
+  border-radius: 10px;
+  width: 100%;
+  height: 320px;
+  box-sizing: border-box;
+}
+
+.section-divider {
+  width: 100%;
+  height: 4px;
+  background: #d8c7a3;
+  border-radius: 2px;
+  grid-column: 1 / -1;
+}
+
+/* 顶栏整体 */
+#topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+
+  background: rgba(250, 245, 236, 0.9);
+  border-bottom: 2px solid #d8c7a3;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 40px;
+  box-sizing: border-box;
+  z-index: 9999;
+  backdrop-filter: blur(6px);
+}
+
+/* Logo */
+#topbar-logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #6b5c48;
+}
+
+/* 按钮区域 */
+#topbar-nav {
+  display: flex;
+  gap: 25px;
+}
+
+/* 单个按钮 */
+.topbar-btn {
+  font-size: 18px;
+  color: #6b5c48;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.topbar-btn:hover {
+  background: #e8dfcf;
+}
+
+/* 整体三栏布局 */
+#page-layout {
+  display: grid;
+  grid-template-columns: 15% 1fr 15%;   /* 左 10% | 中间自适应 | 右 10% */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 左右边栏 */
+#sidebar-left {
+  background-image: url("img/sidebar_l.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 100%;
+}
+#sidebar-right {
+  background-image: url("img/sidebar_r.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* 正文内容区域 */
+#page-main {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    
+}
+
+#footer-bar {
+  width: 100%;
+  background: #f0e7d8;
+  border-top: 2px solid #d8c7a3;
+  padding: 25px 0;              /* ⭐ 更高的底栏 */
+  text-align: center;
+  font-family: "KaiTi", serif;
+  font-size: 22px;              /* ⭐ 更大更稳重 */
+  color: #6b4c3b;
+  letter-spacing: 3px;
+  margin-top: 0;                /* ⭐ 去掉顶部间隙 */
+  position: relative;
+  z-index: 5;                   /* ⭐ 确保覆盖背景 */
+}
+
+#footer-slogan {
+  font-family: "KaiTi", serif;
+  font-size: 20px;
+  color: #6b4c3b;
+  letter-spacing: 2px;
+}
